@@ -1,0 +1,78 @@
+@import './ui/cds-theme.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--cds-surface-0);
+  color: var(--cds-text-primary);
+  font-family: Inter, system-ui, -apple-system, 'PingFang SC', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background-color: var(--cds-alpha-2);
+  background-clip: padding-box;
+  border: 3px solid transparent;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--cds-alpha-4);
+}
+
+/* 动效：统一一条曲线，进场快、落点柔 */
+:root {
+  --ba-ease: cubic-bezier(0.32, 0.72, 0, 1);
+}
+@keyframes ba-backdrop-in {
+  from { opacity: 0; }
+}
+@keyframes ba-backdrop-out {
+  to { opacity: 0; }
+}
+@keyframes ba-dialog-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.97); }
+}
+@keyframes ba-dialog-out {
+  to { opacity: 0; transform: translateY(4px) scale(0.98); }
+}
+@keyframes ba-bump {
+  30% { transform: translateY(-3px) scale(1.08); }
+  60% { transform: translateY(1px); }
+}
+@keyframes ba-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+}
+.ba-backdrop { animation: ba-backdrop-in 180ms ease-out both; }
+.ba-backdrop[data-closing] { animation: ba-backdrop-out 140ms ease-in both; }
+.ba-dialog { animation: ba-dialog-in 240ms var(--ba-ease) both; }
+.ba-dialog[data-closing] { animation: ba-dialog-out 140ms ease-in both; }
+.ba-fade-in { animation: ba-fade-in 200ms var(--ba-ease) both; }
+.ba-bump { display: inline-block; animation: ba-bump 420ms var(--ba-ease); }
+.ba-press { transition: transform 140ms var(--ba-ease), background-color 150ms, color 150ms; }
+.ba-press:active:not(:disabled) { transform: scale(0.96); }
+
+body.ba-panels-animating [data-panel] { transition: flex-grow 280ms var(--ba-ease); }
+
+@media (prefers-reduced-motion: reduce) {
+  body.ba-panels-animating [data-panel] { transition: none; }
+  .ba-backdrop, .ba-dialog, .ba-fade-in, .ba-bump { animation: none !important; }
+  .ba-press:active:not(:disabled) { transform: none; }
+}
