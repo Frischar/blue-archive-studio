@@ -1,0 +1,12 @@
+node_modules/
+/out/
+/dist/
+# 本地素材，只忽略根目录的 assets/（src 下的 assets/ 是源码）
+/assets/
+# 本地剧集
+/workspace/
+# 本地提取脚本
+/scripts/
+*.log
+.DS_Store
+*.tsbuildinfo

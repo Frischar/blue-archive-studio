@@ -1,0 +1,96 @@
+/* 界面主题变量，来自 open-claude-ui（见同目录 LICENSE） */
+
+:root {
+  --cds-surface-0: #f5f5f3;
+  --cds-surface-1: #fcfcfb;
+  --cds-surface-2: #ffffff;
+  --cds-surface-popover: #ffffff;
+
+  --cds-clay: #d97757;
+  --cds-clay-light: #fbf3ef;
+
+  --cds-alpha-1: hsla(0, 0%, 8%, 0.05);
+  --cds-alpha-2: hsla(0, 0%, 8%, 0.10);
+  --cds-alpha-4: hsla(0, 0%, 8%, 0.35);
+
+  --cds-border: var(--cds-alpha-2);
+
+  --cds-ring-inner: 0px;
+  --cds-ring-outer: 1px;
+  --cds-ring-color: var(--cds-border);
+
+  --cds-shadow-color: rgba(0, 0, 0, 0.08);
+  --cds-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05), 0 2px 8px 0 var(--cds-shadow-color);
+  --cds-shadow-md: 0 2px 4px 0 rgba(0, 0, 0, 0.05), 0 6px 16px 0 var(--cds-shadow-color);
+  --cds-shadow-popover: inset 0 0 0 var(--cds-ring-inner) var(--cds-ring-color), 
+                        0 0 0 var(--cds-ring-outer) var(--cds-ring-color), 
+                        0 8px 24px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.08);
+
+  --cds-panel-shadow: 0 0 0 1px var(--cds-border), var(--cds-shadow-sm);
+
+  --cds-fill-ghost-hover: var(--cds-alpha-1);
+  --cds-fill-secondary: var(--cds-alpha-2);
+  --cds-fill-secondary-hover: rgba(21, 21, 21, 0.14);
+
+  --cds-text-primary: #151515;
+  --cds-text-secondary: #525252;
+  --cds-text-muted: #8a8a8a;
+  --cds-segmented-track: rgba(0, 0, 0, 0.06);
+
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --cds-panel-radius: 10px;
+  --radius-xl: 12px;
+
+  --cds-fill-brand: var(--cds-clay);
+  --cds-fill-brand-subtle: var(--cds-clay-light);
+  --cds-fill-danger: #ef4444;
+}
+
+/* 暗色 */
+[data-mode="dark"], .dark {
+  --cds-surface-0: #0b0b0a;
+  --cds-surface-1: #151515;
+  --cds-surface-2: #1a1a19;
+  --cds-surface-popover: #222220;
+  --cds-clay: #d97757;
+  --cds-alpha-1: hsla(0, 0%, 100%, 0.05);
+  --cds-alpha-2: hsla(0, 0%, 100%, 0.09);
+  --cds-alpha-4: hsla(0, 0%, 100%, 0.30);
+
+  --cds-border: var(--cds-alpha-2);
+
+  --cds-ring-inner: 1px;
+  --cds-ring-outer: 0px;
+  --cds-ring-color: rgba(255, 255, 255, 0.10);
+
+  --cds-shadow-color: rgba(0, 0, 0, 0.40);
+  --cds-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4), 0 2px 8px 0 var(--cds-shadow-color);
+  --cds-shadow-md: 0 2px 4px 0 rgba(0, 0, 0, 0.4), 0 6px 16px 0 var(--cds-shadow-color);
+  --cds-shadow-popover: inset 0 0 0 1px rgba(255, 255, 255, 0.10), 
+                        0 8px 28px rgba(0, 0, 0, 0.65), 0 2px 8px rgba(0, 0, 0, 0.45);
+
+  --cds-panel-shadow: 0 0 0 1px var(--cds-border), var(--cds-shadow-sm);
+
+  --cds-fill-ghost-hover: var(--cds-alpha-1);
+  --cds-fill-secondary: var(--cds-alpha-2);
+  --cds-fill-secondary-hover: rgba(255, 255, 255, 0.14);
+
+  --cds-text-primary: #f5f5f5;
+  --cds-text-secondary: #a3a3a3;
+  --cds-text-muted: #666666;
+  --cds-segmented-track: rgba(255, 255, 255, 0.08);
+  --cds-fill-brand: var(--cds-clay);
+  --cds-fill-brand-subtle: rgba(217, 119, 87, 0.15);
+  --cds-fill-danger: #f87171;
+}
+
+.dark .font-medium, [data-mode="dark"] .font-medium {
+  font-variation-settings: "wght" 465;
+}
+.dark .font-semibold, [data-mode="dark"] .font-semibold {
+  font-variation-settings: "wght" 560;
+}
+.dark .font-bold, [data-mode="dark"] .font-bold {
+  font-variation-settings: "wght" 660;
+}
